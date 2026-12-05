@@ -51,16 +51,17 @@ Kalau kamu minta satu bagian saja (misal abstrak), yang dikerjakan hanya itu —
 ## Pakai di semua chat (global)
 
 Skill di folder `.claude/skills/` hanya hidup di project ini. Supaya tersedia di **semua chat**,
-seperti `motlab` dan `antislop`, dia harus dipasang sebagai skill akun:
+seperti `motlab` dan `antislop`, dia harus terdaftar di **skills.sh** — direktori skill yang dibaca
+oleh Search Online di app (bukan alamat GitHub, jadi URL repo tidak akan pernah ketemu di sana).
 
-1. Buka tab **Integrations** → **Skills** → **Import from GitHub** (kalau app menampilkan tombol
-   Add Skill, pilih itu).
-2. Tempel `https://github.com/riskirachmad/academic-research` → **Preview** → **Import**.
-3. Setelah itu skill ini muncul di setiap chat di app ini. Di **Project Details** kamu bisa
-   mematikannya untuk satu project tertentu kalau di sana tidak dipakai.
+1. Repo GitHub-nya harus **public**; skills.sh hanya mengindeks skill dari repo public.
+2. Skill harus pernah diinstal lewat `npx skills add` — itu jalan masuk ke direktori skills.sh.
+   Workflow di repo ini (`.github/workflows/index-on-skills-sh.yml`) melakukan langkah itu.
+3. Setelah muncul di skills.sh: **Integrations → Skills → Search Online**, cari `academic research`,
+   lalu Install. Skill-nya jadi ada di setiap chat, dan bisa dimatikan per project di Project Details.
 
-Repo GitHub-nya sudah disiapkan: `.claude-plugin/marketplace.json` menunjuk ke skill ini, jadi
-importer tahu `SKILL.md` mana yang harus dibaca (`.claude/skills/academic-research/SKILL.md`).
+`marketplace.json` di repo menunjuk ke `.claude/skills/academic-research`, jadi CLI menemukan
+`SKILL.md`-nya tanpa meraba-raba.
 
 ## Batasan yang perlu kamu tahu
 

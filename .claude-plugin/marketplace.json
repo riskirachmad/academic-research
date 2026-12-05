@@ -4,6 +4,9 @@
     "name": "riskirachmad",
     "url": "https://github.com/riskirachmad"
   },
+  "metadata": {
+    "pluginRoot": "."
+  },
   "plugins": [
     {
       "name": "academic-research",
@@ -11,7 +14,7 @@
       "description": "Human-in-the-loop academic pipeline for FreeMilk: research, write, peer review, revise, finalize. Adapted from Academic Research Skills (ARS) v3.24.5, CC BY-NC 4.0.",
       "version": "1.0.0",
       "skills": [
-        ".claude/skills/academic-research"
+        "./.claude/skills/academic-research"
       ]
     }
   ]

@@ -1,0 +1,27 @@
+name: Index on skills.sh
+
+# skills.sh lists a skill once it has been installed through the open `skills` CLI.
+# The app's Integrations → Skills → Search Online reads that directory, so this
+# workflow is what makes the skill findable in other chats.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the skill with the open skills CLI
+        run: npx -y skills@latest add riskirachmad/academic-research --skill academic-research -a claude-code -g
+
+      - name: Show what the CLI installed
+        run: npx -y skills@latest list || true
