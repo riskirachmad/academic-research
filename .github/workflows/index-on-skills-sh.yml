@@ -15,6 +15,7 @@ permissions:
 jobs:
   index:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/setup-node@v4
         with:
